@@ -6,6 +6,3 @@ publish = false
 
 [lib]
 crate-type = ["rlib", "cdylib"]
-
-[build-dependencies]
-

@@ -31,6 +31,7 @@ This is **not a physics engine**. It focuses solely on deterministic kinematics 
    - Activate the virtual environment: `source venv/bin/activate`
    - Validate the Python environment: `./0.checkreqs.sh`
    - Run the backend: `./1.launch.sh`
+   - Or run full preflight checks before starting: `./5.launchready.sh`
    - Both scripts require an already active virtual environment and will exit instead of creating or activating one for you.
    - If `uv` is installed, dependency installation prefers `uv pip` for the active virtual environment.
 2. **Access the application**:
@@ -47,6 +48,8 @@ physics behavior:
 ```bash
 ./2.checkhost.sh
 ./3.checkphysics.sh
+./4.testapi.sh
+./6.testnative.sh
 ```
 
 `2.checkhost.sh` verifies Python, Rust, and a warning-clean C compiler, then
@@ -54,7 +57,11 @@ builds and runs a temporary probe against the native adapter ABI. It does not
 install dependencies or modify the repository. `3.checkphysics.sh` exercises
 scene validation, deterministic stepping, gravity, and reset behavior without
 requiring the optional native Box3D library. Set `CC` or `PYTHON_BIN` to use
-specific host tools.
+specific host tools. `4.testapi.sh` starts the FastAPI backend on a temporary
+port, waits for readiness, and smoke-tests the versioned physics API end to
+end before shutting the server back down. `6.testnative.sh` rebuilds the C ABI
+probe and runs the Rust crate tests with the adapter linked in, so the native
+boundary can be verified separately from the Python backend.
 
 ## Simulation modes
 

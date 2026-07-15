@@ -50,3 +50,25 @@ unsafe impl Send for World {}
 pub extern "C" fn lag_rust_abi_version() -> u32 {
     1
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{lag_rust_abi_version, World};
+
+    #[test]
+    fn abi_version_is_stable() {
+        assert_eq!(lag_rust_abi_version(), 1);
+    }
+
+    #[test]
+    fn world_can_be_created() {
+        let world = World::new(0.0, -9.81);
+        assert!(world.is_some());
+    }
+
+    #[test]
+    fn placeholder_step_reports_not_implemented() {
+        let mut world = World::new(0.0, -9.81).expect("world");
+        assert_eq!(world.step(1.0 / 60.0, 8), Err(-1));
+    }
+}

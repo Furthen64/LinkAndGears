@@ -7,7 +7,9 @@ RELOAD="${RELOAD:-1}"
 APP_MODULE="${APP_MODULE:-backend.main:app}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-"$SCRIPT_DIR/0.checkreqs.sh"
+if [[ "${SKIP_REQ_CHECK:-0}" != "1" ]]; then
+  "$SCRIPT_DIR/0.checkreqs.sh"
+fi
 
 if [[ "$RELOAD" == "1" ]]; then
   exec python -m uvicorn "$APP_MODULE" --host "$HOST" --port "$PORT" --reload
